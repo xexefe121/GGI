@@ -1,0 +1,6 @@
+mujoco>=3.2,<4
+glfw>=2.7,<3
+PyOpenGL>=3.1.7,<4
+numpy>=1.26,<3
+onnxruntime>=1.18,<2
+PyYAML>=6.0,<7
