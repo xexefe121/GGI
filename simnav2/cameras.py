@@ -114,16 +114,27 @@ class FPVCamera:
         anchor_mat = np.asarray(data.xmat[self.head_body_id], dtype=np.float64).reshape(3, 3)
         anchor_pos = data.xpos[self.head_body_id].copy()
 
-        # Use injected camera position when available (attachment point), but do not use camera
-        # orientation directly because it jitters on this model and can drift visually.
         if self.fpv_camera_id >= 0:
+            # True FPV path: render the fixed camera exactly as mounted in the MJCF.
             eye = data.cam_xpos[self.fpv_camera_id].copy()
+            cam_mat = np.asarray(data.cam_xmat[self.fpv_camera_id], dtype=np.float64).reshape(3, 3)
+            forward = -cam_mat[:, 2]
+            lookat = eye + forward * 2.8
+            self._last_eye = eye.copy()
+            self.eye = eye.copy()
+            self.lookat = lookat.copy()
+            cam = mujoco.MjvCamera()
+            cam.type = mujoco.mjtCamera.mjCAMERA_FIXED
+            cam.fixedcamid = int(self.fpv_camera_id)
+            cam.trackbodyid = -1
+            return cam
         else:
             # Head fallback mount; if there is no head body, head_body_id==torso_body_id.
             local_off = np.array([0.18, 0.0, 0.18], dtype=np.float64) if self.head_body_id == self.torso_body_id else np.array([0.07, 0.0, 0.10], dtype=np.float64)
             eye = anchor_pos + anchor_mat @ local_off
 
-        # Roll-free heading from torso frame (stable), pitch from torso/head forward tilt only.
+        # Fallback FPV (no MJCF camera): roll-free heading from torso frame (stable),
+        # pitch from torso/head tilt only.
         torso_forward = torso_mat[:, 0]
         _yaw_torso, pitch_torso = yaw_pitch_from_forward(torso_forward)
         head_forward = anchor_mat[:, 0]

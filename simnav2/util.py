@@ -398,7 +398,9 @@ def build_scene_xml_with_fpv(
             {
                 "name": "fpv",
                 # Head-like mount on upper torso if no explicit head body exists.
-                "pos": "0.20 0 0.22",
+                "pos": "0.22 0 0.28",
+                # MuJoCo camera looks along local -Z. This sets forward=body +X, up=body +Z.
+                "xyaxes": "0 -1 0 0 0 1",
                 "fovy": "80",
             },
         )
