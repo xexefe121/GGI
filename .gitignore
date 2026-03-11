@@ -2,12 +2,18 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 .venv/
 venv/
 
 logs/
 vendor/
+
+Thumbs.db
+.DS_Store
 
 *.tmp
 *.log

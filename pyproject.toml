@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "simnav2"
+version = "0.1.0"
+description = "MuJoCo-native Unitree G1 teleop sandbox with GTA-style chase camera and FPV inset"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+  { name = "simnav2 contributors" }
+]
+keywords = ["mujoco", "unitree", "g1", "robotics", "simulation", "teleop", "sim2real"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+  "mujoco>=3.2,<4",
+  "glfw>=2.7,<3",
+  "PyOpenGL>=3.1.7,<4",
+  "numpy>=1.26,<3",
+  "onnxruntime>=1.18,<2",
+  "PyYAML>=6.0,<7",
+]
+
+[project.scripts]
+simnav2 = "simnav2.main:run"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["simnav2*"]

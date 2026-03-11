@@ -22,6 +22,12 @@ This project uses `unitree_rl_mjlab` (MuJoCo-native) instead of forcing an Isaac
 python -m pip install -r requirements.txt
 ```
 
+Or install as an editable package:
+
+```powershell
+python -m pip install -e .
+```
+
 3. Clone `unitree_rl_mjlab` (already done in this workspace, but command is here for completeness):
 
 ```powershell
@@ -41,6 +47,12 @@ Optional fullscreen:
 
 ```powershell
 python -m simnav2.main --fullscreen
+```
+
+PowerShell helpers (same behavior):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\run_game.ps1
 ```
 
 ## Controls
@@ -143,6 +155,35 @@ It is **not** a claim of exact 1:1 real G1 behavior out of the box. You still ne
 
 - `scripts\setup_env.ps1`: install Python deps
 - `scripts\clone_deps.ps1`: clone/update `unitree_rl_mjlab`
+- `scripts\clean_repo.ps1`: remove generated logs / caches before publishing
 - `scripts\run_game.ps1`: launch the game
 - `scripts\selftest.ps1`: run headless self-test
 - `scripts\goaltest.ps1`: run headless random-goal self-test
+
+## Project layout
+
+```text
+simnav2/
+  simnav2/          # app source
+  assets/           # MuJoCo scene
+  scripts/          # helper scripts
+  vendor/           # local dependency checkout (ignored by git)
+  logs/             # generated runs/self-tests (ignored by git)
+```
+
+## Publishing checklist
+
+Before publishing:
+
+1. Run `scripts\clean_repo.ps1` to remove generated caches/logs from your working tree.
+2. Verify `vendor/` is not committed (it is ignored by default).
+3. Keep `THIRD_PARTY_NOTICES.md` in sync with any added dependencies/assets.
+4. Re-run `scripts\selftest.ps1` and `scripts\goaltest.ps1`.
+
+## License
+
+This repository is released under the MIT License. See `LICENSE`.
+
+## Third-party notices
+
+See `THIRD_PARTY_NOTICES.md` for upstream dependency/license notes (`unitree_rl_mjlab`, etc.).
